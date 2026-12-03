@@ -1,12 +1,36 @@
-import { useState } from "react";
-import { Link, NavLink, Route, Routes } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import Agence from "./Agence.jsx";
 import Accueil from "./Accueil.jsx";
 import Contact from "./Contact.jsx";
 import Experiences from "./Experiences.jsx";
+import { pageMetadata, siteUrl } from "./seo.js";
 
 function App() {
   const [menuOuvert, setMenuOuvert] = useState(false);
+  const { pathname } = useLocation();
+  const chemin = pathname.replace(/\/+$/, "") || "/";
+  const metadata = pageMetadata[chemin] ?? pageMetadata["/"];
+
+  useEffect(() => {
+    const urlCanonique = `${siteUrl}${chemin}`;
+    document.title = metadata.title;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", metadata.description);
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute("href", urlCanonique);
+    document
+      .querySelector('meta[property="og:url"]')
+      ?.setAttribute("content", urlCanonique);
+    document
+      .querySelector('meta[property="og:title"]')
+      ?.setAttribute("content", metadata.title);
+    document
+      .querySelector('meta[property="og:description"]')
+      ?.setAttribute("content", metadata.description);
+  }, [chemin, metadata]);
 
   function fermerMenu() {
     setMenuOuvert(false);

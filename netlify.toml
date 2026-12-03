@@ -1,4 +1,19 @@
 [[redirects]]
+  from = "/agence"
+  to = "/agence/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/experiences"
+  to = "/experiences/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact/index.html"
+  status = 200
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

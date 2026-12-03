@@ -19,6 +19,11 @@ import octobreRoseImage from "../images/optimized/octobre-rose.webp";
 import mariageEmotionImage from "../images/optimized/mariage-emotion.webp";
 import portraitNocturneImage from "../images/optimized/portrait-nocturne.webp";
 
+const projectThumbnailImages = import.meta.glob(
+  "../images/optimized/thumbnails/project-*.webp",
+  { eager: true, import: "default" }
+);
+
 const videoDetails = {
   "Avec la méthode 75-15-10, chaque CFA que tu gagnes travaille pour toi - 75 % pour tes besoins, 15 % pour l’épargne de sécurité, 10 % pour vivre pleinement. Tu veux apprendre à structurer ton argent comme un pro  Suis .mp4": {
     titre: "La méthode 75-15-10 pour gérer son argent",
@@ -464,9 +469,16 @@ function Accueil() {
               >
                 <img
                   className="project-photo"
-                  src={projet.image}
+                  src={
+                    projectThumbnailImages[
+                      `../images/optimized/thumbnails/project-${projet.id}.webp`
+                    ]
+                  }
                   alt={projet.alt}
                   loading="lazy"
+                  decoding="async"
+                  width="720"
+                  height="540"
                 />
                 <span className="project-zoom" aria-hidden="true">
                   ↗

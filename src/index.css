@@ -624,7 +624,7 @@ summary:focus-visible {
   overflow: hidden;
   border: 1px solid var(--line);
   background: #0b1a31;
-  animation: card-arrive 500ms both;
+  animation: card-arrive 500ms backwards;
   animation-delay: calc(var(--card-index, 0) * 55ms);
   transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
@@ -633,6 +633,22 @@ summary:focus-visible {
   transform: translateY(-5px);
   border-color: rgb(86 148 244 / 48%);
   box-shadow: 0 18px 46px rgb(0 0 0 / 24%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .projects-grid {
+    perspective: 1200px;
+  }
+
+  .project-card {
+    transform-style: preserve-3d;
+  }
+
+  .project-card:hover,
+  .project-card:focus-within {
+    z-index: 1;
+    transform: translateY(-8px) rotateX(5deg) rotateY(-4deg) scale(1.02);
+  }
 }
 
 .project-open {
